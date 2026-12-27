@@ -129,4 +129,4 @@ npm run preview
 4. Click **Deploy**. Every future `git push` automatically redeploys your site.
 
 
-## Live URL Link: cin-check.vercel.app
+**Live URL Link:**  https://cin-check.vercel.app/
