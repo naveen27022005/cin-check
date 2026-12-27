@@ -1,0 +1,68 @@
+Build a complete, production-ready, client-side Bulk CIN & LLPIN Checker web application designed as if it were going live on filesure.in tomorrow for Indian CAs, lawyers, and business owners.
+
+NO BACKEND, NO DATABASE, NO PAID API REQUIRED:
+- Everything requested (valid/invalid + exact reason, Company vs LLP, Listed vs Unlisted, State, Year of Incorporation, Company Type) is decoded 100% locally in TypeScript inside the browser.
+- This guarantees instant zero-latency results, zero cold starts, zero deployment failures, and free hosting on Vercel, Netlify, or GitHub Pages.
+
+MANDATORY WORKFLOW RULE:
+Do NOT skip ahead or build everything at once. Clearly explain each stage, show your plan/output for that stage, and WAIT for my explicit approval before proceeding to the next stage:
+- Stage 1: Requirement & Edge-Case Analysis (confirm CIN/LLPIN decoding rules, state/ownership lookup maps, responsive design layout, folder structure -> wait for approval)
+- Stage 2: Project Scaffolding & AI Chat Logging Setup (initialize React + Vite + TypeScript + Tailwind CSS, create `ai-chats/` folder and `ai-chats/01-initial-build.md` -> wait for approval)
+- Stage 3: Pure TypeScript Decoder & Validation Engine (`src/lib/decoder.ts` with full Indian State/UT map, NIC & Company Type map, pinpoint error diagnostics, and unit tests -> wait for approval)
+- Stage 4: UI Development (filesure.in-inspired design, bulk textarea, summary stats bar, interactive segment-highlighted table for desktop + stacked cards for mobile, edge-case states -> wait for approval)
+- Stage 5: Edge-Case Testing & Responsive Polish (verify empty input, wrong format, very long strings/huge lists, phone viewport ~375px & laptop ~1280px+ -> wait for approval)
+- Stage 6: Deployment Prep & Final Chat Log (vercel.json, clean README.md, finalize `ai-chats/*.md` transcript -> wait for approval)
+
+TECH STACK & DEPLOYMENT:
+- Frontend: React + Vite + TypeScript + Tailwind CSS + Lucide React
+- Export/Utility: Copy summary/JSON + Download decoded results as CSV
+- Deployment: Vercel (include `vercel.json` and build-ready `package.json`)
+
+VISUAL DESIGN & FORMATTING (Match the filesure.in reference style):
+- Background: Light white canvas (#FFFFFF / #FAFAFC) with a subtle repeating plus-sign (+) grid pattern across the hero section.
+- Ambient Gradient: Soft radial glow fading from light lavender/purple (#EDE4F7) on top-left to warm peach/blush (#FCECE4) on top-right, blending smoothly into white below.
+- Colors: Primary purple (#9B51B5, hover #7D3C98), soft purple tint (#F3E8F9), dark slate heading (#1F2937), muted grey body (#4B5563), crisp borders (#E5E7EB).
+- Status Badges: Valid Company (green #DCFCE7 / #166534), Valid LLP (indigo/purple #F3E8F9 / #6B21A8), Invalid (red #FEE2E2 / #991B1B).
+- Typography: Clean sans-serif (Inter) with monospace font (`font-mono`) for CINs/LLPINs so characters align cleanly.
+
+CORE FUNCTIONALITIES:
+1. Bulk Multi-Line Input:
+   - Clean, spacious textarea where users paste a list of CINs and LLPINs, one per line.
+   - Automatic trimming of extra spaces, ignoring blank lines, and optional deduplication toggle.
+   - One-click "Try Sample List" button that populates realistic mixed entries (Active Listed Company, Unlisted Private Company, One Person Company, Government Company, LLP, and intentional invalid entries with wrong length / bad state code / future year / bad ownership code).
+   - "Clear" button and primary purple "Check List" button.
+
+2. Pinpoint Validation & Decoding Engine (`src/lib/decoder.ts`):
+   - CIN (21 chars): `^[LU][0-9]{5}[A-Z]{2}[0-9]{4}[A-Z]{3}[0-9]{6}$`
+     * Decode & display: Entity Type (Company), Listing Status (Listed / Unlisted), State/UT full name (all 36 Indian states & UTs mapped accurately, e.g., MH → Maharashtra, TN → Tamil Nadu, DL → Delhi, KA → Karnataka), Year of Incorporation (1850 to current year), Company Type (PTC → Private Limited, PLC → Public Limited, OPC → One Person Company, GOI → Government Company, NPL → Section 8 / Non-Profit, FTC → Foreign Subsidiary, SGC → State Govt Company, ULL → Unlimited, etc.), NIC 5-digit industry code, and 6-digit RoC serial number.
+   - LLPIN (7 alphanumeric chars, optional hyphen): `^[A-Z]{3}-?[0-9]{4}$` (normalize display to `AAA-1234`)
+     * Decode & display: Entity Type (LLP), Listing Status (N/A), State (N/A — not encoded in LLPIN), Year (N/A), Company Type (Limited Liability Partnership).
+   - Exact Error Diagnostics (if invalid, explain EXACTLY what is wrong and highlight the broken segment in red):
+     * Wrong length (e.g., "Expected 21 characters for CIN or 7 for LLPIN, got 18")
+     * Invalid 1st character (must be L or U)
+     * Non-numeric NIC code (positions 2–6)
+     * Invalid State/UT code (positions 7–8, e.g., "XX is not a valid Indian State/UT code")
+     * Invalid / future Year of Incorporation (positions 9–12)
+     * Unknown/invalid Company Type code (positions 13–15)
+     * Non-numeric RoC Serial Number (positions 16–21)
+     * Invalid LLPIN format (e.g., "Expected 3 letters + 4 digits like AAA-1234")
+
+3. Summary Bar & Results View (Mobile + Laptop Flawless):
+   - Compact summary pills: Total Checked, Valid Companies, Valid LLPs, Invalid.
+   - Filter tabs: All / Valid / Invalid.
+   - Desktop (`md:` and up): Crisp, sortable table displaying Identifier (with color-coded 6-part hover/visual breakdown), Status Badge, Entity Type, Listed/Unlisted, State, Year, Company Type, and exact Error Message when invalid.
+   - Mobile (below `md:`): Clean stacked cards (zero cramped horizontal scrolling) with large touch targets (`min-h-[44px]`).
+   - Action buttons: "Export CSV" and "Copy Valid Results".
+
+4. Edge-Case Handling (Explicitly judged):
+   - Empty input: Show a friendly inline empty state (never crash or show a blank screen) with a button to load sample data.
+   - Wrong input: Keep the row visible with a clear red badge, highlight the exact broken characters, and write plain-English guidance on how to fix it.
+   - Very long input:
+     * Very long single line (e.g., 200+ characters): Safely truncate visually with `break-all` / ellipsis toggle so layout never overflows on phone or laptop, and report exact character count.
+     * Very large pasted list (e.g., 500+ lines): Smoothly process in chunks/memoize cleanly without freezing the UI.
+
+AI CHAT LOGGING REQUIREMENT:
+- Save all chats, prompts, and decisions made with Anti-Gravity under a root-level folder named `ai-chats/`.
+- Store each session in Markdown (`.md`) format (e.g., `ai-chats/01-initial-build.md`), documenting prompts, key decisions, and files created/updated.
+
+Clean project structure with `ai-chats/`, `src/lib/decoder.ts`, `src/lib/constants.ts`, `src/components/`, `vercel.json`, and a clear `README.md`.
