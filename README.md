@@ -127,3 +127,6 @@ npm run preview
 2. Open [Vercel](https://vercel.com), click **Add New → Project**, and import your GitHub repository.
 3. Vercel automatically detects **Vite** and reads `vercel.json` (`npm run build`, output directory `dist`).
 4. Click **Deploy**. Every future `git push` automatically redeploys your site.
+
+
+## Live URL Link: cin-check.vercel.app
